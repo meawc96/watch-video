@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشروط والأحكام - Watch Together</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .terms-page {
+            min-height: 100vh;
+            padding: var(--spacing-xl);
+            background: var(--gradient-bg);
+        }
+
+        .terms-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .terms-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+            padding: var(--spacing-2xl);
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .terms-title {
+            color: var(--color-primary);
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .terms-subtitle {
+            color: var(--color-text-secondary);
+        }
+
+        .terms-content {
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .terms-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .terms-section h2 {
+            color: var(--color-text);
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .terms-section p {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .terms-section ul {
+            padding-right: var(--spacing-xl);
+            color: var(--color-text-secondary);
+        }
+
+        .terms-section li {
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.6;
+        }
+
+        .terms-section a {
+            color: var(--color-primary);
+        }
+
+        .terms-highlight {
+            background: var(--color-surface-hover);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-lg);
+            border-right: 4px solid var(--color-primary);
+            margin: var(--spacing-md) 0;
+        }
+
+        .terms-note {
+            background: rgba(99, 102, 241, 0.1);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-lg);
+            margin: var(--spacing-md) 0;
+        }
+
+        .last-updated {
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+            text-align: center;
+            margin-top: var(--spacing-xl);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: var(--color-surface);
+            color: var(--color-text);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-decoration: none;
+            margin-top: var(--spacing-xl);
+        }
+
+        .back-btn:hover {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: var(--spacing-2xl);
+            padding: var(--spacing-xl);
+            color: var(--color-text-muted);
+        }
+
+        footer a {
+            color: var(--color-primary);
+            margin: 0 var(--spacing-sm);
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--color-surface-hover);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .toc-title {
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text);
+        }
+
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .toc li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .toc a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="terms-page">
+        <div class="terms-container">
+            <!-- Header -->
+            <div class="terms-header">
+                <h1 class="terms-title">الشروط والأحكام</h1>
+                <p class="terms-subtitle">سياسة الاستخدام والخصوصية</p>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="toc">
+                <div class="toc-title">المحتويات:</div>
+                <ul>
+                    <li><a href="#intro">مقدمة</a></li>
+                    <li><a href="#acceptance">قبول الشروط</a></li>
+                    <li><a href="#services">الخدمات المقدمة</a></li>
+                    <li><a href="#accounts">حسابات المستخدمين</a></li>
+                    <li><a href="#conduct">سلوك المستخدم</a></li>
+                    <li><a href="#privacy">الخصوصية</a></li>
+                    <li><a href="#liability">حدود المسؤولية</a></li>
+                    <li><a href="#termination">إنهاء الخدمة</a></li>
+                    <li><a href="#changes">تعديل الشروط</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </div>
+
+            <!-- Content -->
+            <div class="terms-content">
+                <!-- Introduction -->
+                <div class="terms-section" id="intro">
+                    <h2>مقدمة</h2>
+                    <p>
+                        مرحباً بك في <strong>Watch Together</strong>! نحن سعيدون لاستخدامك لموقعنا. 
+                        توضح هذه الشروط والأحكام القواعد واللوائح التي تحكم استخدامك لموقعنا وتطبيقاتنا.
+                    </p>
+                    <div class="terms-note">
+                        <strong>ملاحظة مهمة:</strong> باستخدامك لموقع Watch Together، فأنت توافق على 
+                        الالتزام بهذه الشروط والأحكام بالكامل. إذا كنت لا توافق على أي جزء من هذه الشروط، 
+                        فلا يجوز لك استخدام خدماتنا.
+                    </div>
+                </div>
+
+                <!-- Acceptance -->
+                <div class="terms-section" id="acceptance">
+                    <h2>قبول الشروط</h2>
+                    <p>
+                        باستخدامك لأي من خدمات Watch Together، فأنت تقر بأنك:
+                    </p>
+                    <ul>
+                        <li>قرأت وفهمت ووافقت على الالتزام بهذه الشروط والأحكام</li>
+                        <li>تمتعت بالحق القانوني للدخول في عقد ملزم</li>
+                        <li>لديك القدرة على الالتزام بهذه الشروط</li>
+                    </ul>
+                    <p>
+                        إذا كنت أقل من 18 عاماً، يجب أن يكون لديك إذن من والديك أو ولي أمرك 
+                        لاستخدام خدماتنا.
+                    </p>
+                </div>
+
+                <!-- Services -->
+                <div class="terms-section" id="services">
+                    <h2>الخدمات المقدمة</h2>
+                    <p>
+                        يوفر Watch Together الخدمات التالية:
+                    </p>
+                    <ul>
+                        <li>إنشاء غرف خاصة أو عامة لمشاهدة الفيديو</li>
+                        <li>مشاركة روابط الفيديو مع أعضاء الغرفة</li>
+                        <li>مزامنة تشغيل الفيديو بين جميع أعضاء الغرفة</li>
+                        <li>دردشة نصية تفاعلية بين أعضاء الغرفة</li>
+                        <li>إدارة الغرف (لمنشئ الغرفة)</li>
+                    </ul>
+                    <div class="terms-highlight">
+                        <strong>ملاحظة:</strong> نحتفظ بالحق في تعديل أو إيقاف أي خدمة في أي وقت 
+                        دون إشعار مسبق.
+                    </div>
+                </div>
+
+                <!-- Accounts -->
+                <div class="terms-section" id="accounts">
+                    <h2>حسابات المستخدمين</h2>
+                    <p>
+                        عند إنشاء حساب على Watch Together، فإنك توافق على:
+                    </p>
+                    <ul>
+                        <li>تقديم معلومات دقيقة وكاملة وحديثة</li>
+                        <li>الحفاظ على سرية كلمة المرور الخاصة بك</li>
+                        <li>تحمل المسؤولية الكاملة عن جميع الأنشطة التي تحدث تحت حسابك</li>
+                        <li>إخطارنا فوراً بأي استخدام غير مصرح به لحسابك</li>
+                    </ul>
+                    <p>
+                        يمكننا تعليق أو حذف حسابك إذا违反了 الشروط المذكورة هنا.
+                    </p>
+                </div>
+
+                <!-- Conduct -->
+                <div class="terms-section" id="conduct">
+                    <h2>سلوك المستخدم</h2>
+                    <p>
+                        أنت توافق على عدم استخدام خدماتنا لـ:
+                    </p>
+                    <ul>
+                        <li>أي غرض غير قانوني أو يتعارض مع هذه الشروط</li>
+                        <li>انتهاك حقوق الآخرين أو إزعاجهم</li>
+                        <li>نشر محتوى مسيء أو عنيف أو ضار</li>
+                        <li>محاولة اختراق أو تعطيل الخدمات</li>
+                        <li>جمع معلومات عن مستخدمين آخرين دون موافقتهم</li>
+                        <li>مشاركة محتوى محمي بحقوق النشر بدون إذن</li>
+                    </ul>
+                    <div class="terms-highlight">
+                        <strong>تحذير:</strong> أي انتهاك لهذه القواعد قد يؤدي إلى 
+                        إنهاء حسابك فوراً دون إشعار.
+                    </div>
+                </div>
+
+                <!-- Privacy -->
+                <div class="terms-section" id="privacy">
+                    <h2>الخصوصية</h2>
+                    <p>
+                        نحن نقدر خصوصيتك ونلتزم بحماية بياناتك الشخصية. 
+                        <a href="#">سياسة الخصوصية</a> الخاصة بنا توضح كيف نجمع ونستخدم ونحمي معلوماتك.
+                    </p>
+                    <p>
+                        باستخدامك لخدماتنا، فأنت توافق على جمع واستخدام المعلومات 
+                        وفقاً لسياسة الخصوصية.
+                    </p>
+                </div>
+
+                <!-- Liability -->
+                <div class="terms-section" id="liability">
+                    <h2>حدود المسؤولية</h2>
+                    <p>
+                        خدمات Watch Together المقدمة "كما هي" بدون أي ضمانات.
+                    </p>
+                    <p>
+                        لن نكون مسؤولين عن:
+                    </p>
+                    <ul>
+                        <li>أي أضرار غير مباشرة أو عرضية أو تبعية</li>
+                        <li>فقدان البيانات أو الأرباح أو الفرص</li>
+                        <li>أي مشاكل تقنية خارجة عن سيطرتنا</li>
+                        <li>محتوى ينشره المستخدمون الآخرون</li>
+                    </ul>
+                </div>
+
+                <!-- Termination -->
+                <div class="terms-section" id="termination">
+                    <h2>إنهاء الخدمة</h2>
+                    <p>
+                        يمكنك إنهاء استخدامك للخدمات في أي وقت عن طريق:
+                    </p>
+                    <ul>
+                        <li>حذف حسابك من الإعدادات</li>
+                        <li>التوقف عن استخدام الموقع</li>
+                    </ul>
+                    <p>
+                        نحتفظ بالحق في إنهاء أو تعليق حسابك إذا:
+                    </p>
+                    <ul>
+                        <li>انتهكت هذه الشروط والأحكام</li>
+                        <li>طلب ذلك القانون أو الجهات المختصة</li>
+                        <li>توقفنا عن تقديم الخدمة</li>
+                    </ul>
+                </div>
+
+                <!-- Changes -->
+                <div class="terms-section" id="changes">
+                    <h2>تعديل الشروط</h2>
+                    <p>
+                       ，我们可以随时修改这些条款。我们会通过在网站上发布更新版本来通知您任何重大变更.
+                    </p>
+                    <p>
+                        在发布更改后继续使用Watch Together即表示您接受这些更改.
+                    </p>
+                </div>
+
+                <!-- Contact -->
+                <div class="terms-section" id="contact">
+                    <h2>اتصل بنا</h2>
+                    <p>
+                       如果您对这些条款有任何疑问，请联系我们:
+                    </p>
+                    <div class="terms-highlight">
+                        <strong>电子邮件:</strong> support@watchtogether.app<br>
+                        <strong>网站:</strong> www.watchtogether.app
+                    </div>
+                </div>
+            </div>
+
+            <!-- Last Updated -->
+            <p class="last-updated">
+                آخر تحديث: يناير 2025
+            </p>
+
+            <!-- Back Button -->
+            <div style="text-align: center;">
+                <a href="index.html" class="back-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    العودة للرئيسية
+                </a>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <p>جميع الحقوق محفوظة © 2025 Watch Together</p>
+                <p>
+                    <a href="terms.html">الشروط والأحكام</a> |
+                    <a href="developer.html">معلومات المطور</a>
+                </p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

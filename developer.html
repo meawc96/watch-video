@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معلومات المطور - Watch Together</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        .dev-page {
+            min-height: 100vh;
+            padding: var(--spacing-xl);
+        }
+
+        .dev-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .dev-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+            padding: var(--spacing-2xl);
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .dev-logo {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-lg);
+        }
+
+        .dev-logo svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+
+        .dev-title {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .dev-subtitle {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-lg);
+        }
+
+        .dev-section {
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .dev-section h2 {
+            color: var(--color-text);
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .dev-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .dev-info-item {
+            padding: var(--spacing-lg);
+            background: var(--color-surface-hover);
+            border-radius: var(--radius-lg);
+        }
+
+        .dev-info-label {
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .dev-info-value {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .dev-info-value a {
+            color: var(--color-primary);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+
+        .tech-badge {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: var(--color-surface);
+            color: var(--color-text);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .version-badge {
+            display: inline-block;
+            padding: var(--spacing-xs) var(--spacing-md);
+            background: var(--color-success);
+            color: white;
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-right: var(--spacing-sm);
+        }
+    </style>
+</head>
+<body>
+    <div class="dev-page">
+        <div class="dev-container">
+            <!-- Header -->
+            <div class="dev-header">
+                <div class="dev-logo">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </div>
+                <h1 class="dev-title">Watch Together</h1>
+                <p class="dev-subtitle">مشروع مشاهدة الفيديو الجماعي</p>
+                <span class="version-badge">الإصدار 1.0.0</span>
+            </div>
+
+            <!-- About Project -->
+            <div class="dev-section">
+                <h2>حول المشروع</h2>
+                <p>
+                    موقع <strong>Watch Together</strong> هو تطبيق ويب حديث يتيح للمستخدمين إنشاء غرف لمشاهدة 
+                    الفيديوهات بشكل متزامن مع أصدقائهم. يمكن للمستخدمين الانضمام إلى الغرف عبر رابط دعوة، 
+                    ومشاهدة نفس الفيديو في نفس الوقت مع إمكانية الدردشة التفاعلية.
+                </p>
+                <p>
+                    تم تطوير المشروع باستخدام أحدث التقنيات لضمان تجربة مستخدم سلسة وآمنة.
+                </p>
+            </div>
+
+            <!-- Developer Info -->
+            <div class="dev-section">
+                <h2>معلومات المطور</h2>
+                <div class="dev-info-grid">
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">اسم المطور</div>
+                        <div class="dev-info-value">أكس</div>
+                    </div>
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">البريد الإلكتروني</div>
+                        <div class="dev-info-value">
+                            <a href="mailto:emilymolinaxm@gmail.com">emilymolinaxm@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">تاريخ الإنشاء</div>
+                        <div class="dev-info-value">2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Firebase Configuration -->
+            <div class="dev-section">
+                <h2>إعدادات Firebase</h2>
+                <p style="margin-bottom: var(--spacing-lg);">قم بإنشاء مشروع في <a href="https://console.firebase.google.com" target="_blank">Firebase Console</a> وأضف القيم أدناه في ملف <code>js/firebase-config.js</code></p>
+                <div class="dev-info-grid">
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">API Key</div>
+                        <div class="dev-info-value" style="font-family: monospace; font-size: 0.75rem;">YOUR_API_KEY</div>
+                    </div>
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">Auth Domain</div>
+                        <div class="dev-info-value" style="font-family: monospace; font-size: 0.75rem;">your-project.firebaseapp.com</div>
+                    </div>
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">Project ID</div>
+                        <div class="dev-info-value" style="font-family: monospace; font-size: 0.75rem;">your-project-id</div>
+                    </div>
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">Storage Bucket</div>
+                        <div class="dev-info-value" style="font-family: monospace; font-size: 0.75rem;">your-project.appspot.com</div>
+                    </div>
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">Messaging Sender ID</div>
+                        <div class="dev-info-value" style="font-family: monospace; font-size: 0.75rem;">123456789</div>
+                    </div>
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">App ID</div>
+                        <div class="dev-info-value" style="font-family: monospace; font-size: 0.75rem;">1:123456789:web:abc123</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Firebase Activation Steps -->
+            <div class="dev-section">
+                <h2>خطوات التفعيل في Firebase</h2>
+                <ol style="padding-right: var(--spacing-xl); line-height: 2;">
+                    <li style="margin-bottom: var(--spacing-md);">اذهب إلى <a href="https://console.firebase.google.com" target="_blank">Firebase Console</a></li>
+                    <li style="margin-bottom: var(--spacing-md);">أنشئ مشروع جديد أو استخدم موجود</li>
+                    <li style="margin-bottom: var(--spacing-md);"><strong>تفعيل Authentication:</strong>
+                        <ul style="margin-top: var(--spacing-sm); padding-right: var(--spacing-lg);">
+                            <li>اذهب إلى Build → Authentication → Sign-in method</li>
+                            <li>فعّل Google (أضف بريدك الإلكتروني في authorized domains)</li>
+                            <li>فعّل Email/Password</li>
+                        </ul>
+                    </li>
+                    <li style="margin-bottom: var(--spacing-md);"><strong>تفعيل Firestore:</strong>
+                        <ul style="margin-top: var(--spacing-sm); padding-right: var(--spacing-lg);">
+                            <li>اذهب إلى Build → Firestore Database</li>
+                            <li>أنشئ قاعدة بيانات</li>
+                        </ul>
+                    </li>
+                    <li style="margin-bottom: var(--spacing-md);"><strong>تفعيل Realtime Database:</strong>
+                        <ul style="margin-top: var(--spacing-sm); padding-right: var(--spacing-lg);">
+                            <li>اذهب إلى Build → Realtime Database</li>
+                            <li>أنشئ قاعدة بيانات</li>
+                        </ul>
+                    </li>
+                </ol>
+                <div style="margin-top: var(--spacing-lg); padding: var(--spacing-lg); background: rgba(239, 68, 68, 0.1); border-radius: var(--radius-lg); border-right: 4px solid #ef4444;">
+                    <strong>⚠️ مهم جداً:</strong> تأكد من تفعيل Google Sign-In في Firebase Console! اذهب Authentication → Sign-in method وفعّل Google. بدون هذا ستظهر رسالة خطأ عند الضغط على زر Google!
+                </div>
+            </div>
+
+            <!-- Room Settings -->
+            <div class="dev-section">
+                <h2>إعدادات الغرف</h2>
+                <div class="dev-info-grid">
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">الحد الأقصى للأعضاء</div>
+                        <div class="dev-info-value">50 مستخدم</div>
+                    </div>
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">دعم روابط الفيديو</div>
+                        <div class="dev-info-value">YouTube, Vimeo, MP4</div>
+                    </div>
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">نوع الغرف</div>
+                        <div class="dev-info-value">عامة + خاصة</div>
+                    </div>
+                    <div class="dev-info-item">
+                        <div class="dev-info-label">مزامنة الفيديو</div>
+                        <div class="dev-info-value">تلقائية</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="dev-section">
+                <h2>المميزات الرئيسية</h2>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: var(--spacing-sm) 0;">✅ إنشاء غرف خاصة وعامة</li>
+                    <li style="padding: var(--spacing-sm) 0;">✅ مزامنة الفيديو تلقائياً</li>
+                    <li style="padding: var(--spacing-sm) 0;">✅ دردشة تفاعلية</li>
+                    <li style="padding: var(--spacing-sm) 0;">✅ دعم روابط YouTube, Vimeo, MP4</li>
+                    <li style="padding: var(--spacing-sm) 0;">✅ تسجيل دخول Google و Email</li>
+                    <li style="padding: var(--spacing-sm) 0;">✅ وضع Dark/Light Mode</li>
+                    <li style="padding: var(--spacing-sm) 0;">✅ تصميم Responsive</li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="dev-section">
+                <h2>تواصل معنا</h2>
+                <p>
+                    إذا كان لديك أي استفسارات أو اقتراحات حول المشروع، لا تتردد في التواصل معنا.
+                </p>
+                <p>
+                    <strong>البريد الإلكتروني:</strong> 
+                    <a href="mailto:emilymolinaxm@gmail.com">emilymolinaxm@gmail.com</a>
+                </p>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: var(--spacing-2xl);">
+                <a href="index.html" class="back-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    العودة للرئيسية
+                </a>
+            </div>
+
+            <!-- Footer -->
+            <footer style="text-align: center; margin-top: var(--spacing-2xl); padding: var(--spacing-xl); color: var(--color-text-muted);">
+                <p>جميع الحقوق محفوظة © 2025 Watch Together</p>
+                <p>
+                    <a href="terms.html">الشروط والأحكام</a> | 
+                    <a href="developer.html">معلومات المطور</a>
+                </p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

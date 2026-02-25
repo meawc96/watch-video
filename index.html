@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Together - شاهد معًا</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        /* Home Page Styles */
+        .home-page {
+            min-height: 100vh;
+            background: var(--gradient-bg);
+        }
+
+        /* Header */
+        .home-header {
+            background: var(--color-surface);
+            box-shadow: var(--shadow-md);
+            padding: var(--spacing-md) var(--spacing-xl);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .logo-icon-small {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon-small svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .logo-text-small {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--color-surface-hover);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient-primary);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-3xl);
+            text-align: center;
+            color: white;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .hero-title {
+            font-size: var(--font-size-4xl);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .hero-subtitle {
+            font-size: var(--font-size-lg);
+            opacity: 0.9;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .create-room-hero-btn {
+            background: white;
+            color: var(--color-primary);
+            padding: var(--spacing-md) var(--spacing-2xl);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition-base);
+        }
+
+        .create-room-hero-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .action-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-md);
+        }
+
+        .action-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .action-icon.public {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-success);
+        }
+
+        .action-icon.private {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--color-secondary);
+        }
+
+        .action-icon.join {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--color-accent);
+        }
+
+        .action-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .action-desc {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .section-title svg {
+            width: 28px;
+            height: 28px;
+            color: var(--color-primary);
+        }
+
+        /* Public Rooms */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .room-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+        }
+
+        .room-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .room-cover {
+            height: 160px;
+            background: var(--gradient-primary);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .room-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .room-cover-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .room-cover-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        .room-type-badge {
+            position: absolute;
+            top: var(--spacing-sm);
+            right: var(--spacing-sm);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+        }
+
+        .room-type-badge.public {
+            background: var(--color-success);
+            color: white;
+        }
+
+        .room-type-badge.private {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        .room-viewers {
+            position: absolute;
+            bottom: var(--spacing-sm);
+            left: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            background: rgba(0,0,0,0.6);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-full);
+            color: white;
+            font-size: var(--font-size-xs);
+        }
+
+        .room-viewers svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .room-info {
+            padding: var(--spacing-lg);
+        }
+
+        .room-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .room-description {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--spacing-md);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .room-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .room-host {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .room-host-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+        }
+
+        .room-host-name {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .join-room-btn {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+
+        .join-room-btn:hover {
+            background: var(--color-primary-hover);
+        }
+
+        /* Create Room Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: scaleIn 0.3s ease;
+        }
+
+        .modal-header {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--spacing-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .modal-close:hover {
+            color: var(--color-text);
+        }
+
+        .modal-body {
+            padding: var(--spacing-lg);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-base);
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-base);
+            background: var(--color-surface);
+            cursor: pointer;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .file-upload:hover {
+            border-color: var(--color-primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .file-upload svg {
+            width: 48px;
+            height: 48px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .file-upload p {
+            color: var(--color-text-secondary);
+            margin: 0;
+        }
+
+        .modal-footer {
+            padding: var(--spacing-lg);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: flex-end;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-3xl);
+            color: var(--color-text-secondary);
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .empty-state h3 {
+            color: var(--color-text);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--spacing-sm);
+            border-radius: var(--radius-full);
+            color: var(--color-text);
+        }
+
+        .theme-toggle:hover {
+            background: var(--color-surface-hover);
+        }
+
+        /* User Menu Dropdown */
+        .user-menu-container {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: var(--spacing-sm);
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            min-width: 180px;
+            display: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            color: var(--color-text);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+        }
+
+        .dropdown-item:hover {
+            background: var(--color-surface-hover);
+        }
+
+        .dropdown-item svg {
+            width: 20px;
+            height: 20px;
+            color: var(--color-text-secondary);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--color-border);
+            margin: var(--spacing-xs) 0;
+        }
+
+        /* Login Required Modal */
+        .login-required {
+            text-align: center;
+            padding: var(--spacing-xl);
+        }
+
+        .login-required svg {
+            width: 64px;
+            height: 64px;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .login-required h3 {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .login-required p {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .login-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: var(--font-size-2xl);
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="home-page">
+        <!-- Header -->
+        <header class="home-header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <div class="logo-icon-small">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text-small">Watch Together</span>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="تبديل السمة">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
+                        </svg>
+                    </button>
+                    <div id="userSection">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1 class="hero-title">شاهد معًا واستمتع</h1>
+                <p class="hero-subtitle">أنشئ غرفة لمشاهدة الفيديوهات مع أصدقائك أو انضم لغرف عامة</p>
+                <button class="create-room-hero-btn" onclick="openCreateRoomModal()">
+                    + إنشاء غرفة جديدة
+                </button>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <div class="action-card" onclick="openCreateRoomModal('public')">
+                    <div class="action-icon public">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                    </div>
+                    <h3 class="action-title">إنشاء غرفة عامة</h3>
+                    <p class="action-desc">يمكن لأي شخص الانضمام</p>
+                </div>
+
+                <div class="action-card" onclick="openCreateRoomModal('private')">
+                    <div class="action-icon private">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="action-title">إنشاء غرفة خاصة</h3>
+                    <p class="action-desc">للأصدقاء فقط عبر رابط</p>
+                </div>
+
+                <div class="action-card" onclick="openJoinModal()">
+                    <div class="action-icon join">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="action-title">انضم لغرفة</h3>
+                    <p class="action-desc">أدخل رابط الدعوة</p>
+                </div>
+            </section>
+
+            <!-- Public Rooms -->
+            <section>
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    الغرف العامة الأكثر مشاهدة
+                </h2>
+                <div class="rooms-grid" id="publicRooms">
+                    <!-- Will be populated by JS -->
+                </div>
+                <div class="empty-state" id="emptyRooms" style="display: none;">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <h3>لا توجد غرف عامة حالياً</h3>
+                    <p>كن أول من يُنشئ غرفة عامة!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Create Room Modal -->
+    <div class="modal-overlay" id="createRoomModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">إنشاء غرفة جديدة</h2>
+                <button class="modal-close" onclick="closeCreateRoomModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createRoomForm">
+                    <div class="form-group">
+                        <label class="form-label">نوع الغرفة</label>
+                        <select class="form-select" id="roomType">
+                            <option value="public">غرفة عامة - يمكن لأي شخص الانضمام</option>
+                            <option value="private">غرفة خاصة - رابط الدعوة فقط</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">اسم الغرفة</label>
+                        <input type="text" class="form-input" id="roomName" placeholder="أدخل اسم الغرفة" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">وصف الغرفة</label>
+                        <textarea class="form-input form-textarea" id="roomDescription" placeholder="أدخل وصف الغرفة (اختياري)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رابط الفيديو</label>
+                        <input type="url" class="form-input" id="videoUrl" placeholder="https://www.youtube.com/watch?v=..." required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">صورة الغلاف (اختياري)</label>
+                        <div class="file-upload" onclick="document.getElementById('coverImage').click()">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/>
+                            </svg>
+                            <p>اضغط لرفع صورة أو اسحبها هنا</p>
+                        </div>
+                        <input type="file" id="coverImage" accept="image/*" style="display: none;">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCreateRoomModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="createRoom()">إنشاء الغرفة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Room Modal -->
+    <div class="modal-overlay" id="joinRoomModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">انضم لغرفة</h2>
+                <button class="modal-close" onclick="closeJoinModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">رابط الدعوة</label>
+                    <input type="url" class="form-input" id="joinLink" placeholder="أدخل رابط الدعوة">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeJoinModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="joinRoom()">انضم</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Required Modal -->
+    <div class="modal-overlay" id="loginRequiredModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">تسجيل الدخول مطلوب</h2>
+                <button class="modal-close" onclick="closeLoginRequiredModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="login-required">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                    </svg>
+                    <h3>يجب تسجيل الدخول أولاً</h3>
+                    <p>سجل دخولك لتتمكن من إنشاء غرف والانضمام لها</p>
+                    <div class="login-buttons">
+                        <button class="btn btn-primary" onclick="window.location.href='login.html'">تسجيل دخول</button>
+                        <button class="btn btn-secondary" onclick="window.location.href='register.html'">إنشاء حساب</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-spinner"></div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/room.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Check if user is logged in
+        let currentUser = null;
+
+        // Initialize home page
+        document.addEventListener('DOMContentLoaded', () => {
+            initHomePage();
+        });
+
+        async function initHomePage() {
+            // Initialize theme
+            initTheme();
+
+            // Check auth state
+            auth.onAuthStateChanged((user) => {
+                currentUser = user;
+                updateUserSection();
+                loadPublicRooms();
+            });
+
+            // Theme toggle
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+        }
+
+        function updateUserSection() {
+            const userSection = document.getElementById('userSection');
+            
+            if (currentUser) {
+                const displayName = currentUser.displayName || 'مستخدم';
+                const initial = displayName.charAt(0);
+                const photoURL = currentUser.photoURL;
+                
+                userSection.innerHTML = `
+                    <div class="user-menu-container">
+                        <div class="user-menu" onclick="toggleUserMenu()">
+                            <div class="user-avatar">
+                                ${photoURL ? `<img src="${photoURL}" alt="${displayName}">` : initial}
+                            </div>
+                            <span>${displayName}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M7 10l5 5 5-5z"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-menu" id="userDropdown">
+                            <a class="dropdown-item" href="profile.html">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                                ملفي الشخصي
+                            </a>
+                            <a class="dropdown-item" href="index.html">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                                </svg>
+                                الصفحة الرئيسية
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item" onclick="handleLogout()">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                                </svg>
+                                تسجيل خروج
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                userSection.innerHTML = `
+                    <button class="btn btn-secondary" onclick="window.location.href='login.html'">دخول</button>
+                    <button class="btn btn-primary" onclick="window.location.href='register.html'">تسجيل</button>
+                `;
+            }
+        }
+
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const container = document.querySelector('.user-menu-container');
+            if (container && !container.contains(e.target)) {
+                const dropdown = document.getElementById('userDropdown');
+                if (dropdown) {
+                    dropdown.classList.remove('active');
+                }
+            }
+        });
+
+        async function handleLogout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                try {
+                    await auth.signOut();
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    console.error('Logout error:', error);
+                    alert('حدث خطأ أثناء تسجيل الخروج');
+                }
+            }
+        }
+
+        // Modal functions
+        function openCreateRoomModal(type = 'public') {
+            if (!currentUser) {
+                openLoginRequiredModal();
+                return;
+            }
+            
+            document.getElementById('roomType').value = type;
+            document.getElementById('createRoomModal').classList.add('active');
+        }
+
+        function closeCreateRoomModal() {
+            document.getElementById('createRoomModal').classList.remove('active');
+            document.getElementById('createRoomForm').reset();
+        }
+
+        function openJoinModal() {
+            document.getElementById('joinRoomModal').classList.add('active');
+        }
+
+        function closeJoinModal() {
+            document.getElementById('joinRoomModal').classList.remove('active');
+        }
+
+        function openLoginRequiredModal() {
+            document.getElementById('loginRequiredModal').classList.add('active');
+        }
+
+        function closeLoginRequiredModal() {
+            document.getElementById('loginRequiredModal').classList.remove('active');
+        }
+
+        // Create room
+        async function createRoom() {
+            if (!currentUser) {
+                openLoginRequiredModal();
+                return;
+            }
+
+            const roomName = document.getElementById('roomName').value.trim();
+            const roomDescription = document.getElementById('roomDescription').value.trim();
+            const roomType = document.getElementById('roomType').value;
+            const videoUrl = document.getElementById('videoUrl').value.trim();
+            const coverImage = document.getElementById('coverImage').files[0];
+
+            if (!roomName || !videoUrl) {
+                alert('الرجاء إدخال اسم الغرفة ورابط الفيديو');
+                return;
+            }
+
+            try {
+                // Show loading
+                document.getElementById('preloader').style.display = 'flex';
+
+                // Create room in Firestore
+                const roomRef = db.collection('rooms').doc();
+                
+                const roomData = {
+                    id: roomRef.id,
+                    name: roomName,
+                    description: roomDescription,
+                    type: roomType,
+                    videoUrl: videoUrl,
+                    hostId: currentUser.uid,
+                    hostName: currentUser.displayName || 'مستخدم',
+                    hostPhoto: currentUser.photoURL,
+                    coverImage: null, // Would need Firebase Storage for image upload
+                    viewers: 0,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    isActive: true
+                };
+
+                await roomRef.set(roomData);
+
+                // Close modal
+                closeCreateRoomModal();
+
+                // Redirect to room
+                window.location.href = `room.html?roomId=${roomRef.id}`;
+
+            } catch (error) {
+                console.error('Error creating room:', error);
+                alert('حدث خطأ أثناء إنشاء الغرفة');
+            } finally {
+                document.getElementById('preloader').style.display = 'none';
+            }
+        }
+
+        // Join room
+        function joinRoom() {
+            const joinLink = document.getElementById('joinLink').value.trim();
+            
+            if (!joinLink) {
+                alert('الرجاء إدخال رابط الدعوة');
+                return;
+            }
+
+            // Extract room ID from link
+            const urlParams = new URLSearchParams(joinLink.split('?')[1]);
+            const roomId = urlParams.get('roomId');
+
+            if (roomId) {
+                window.location.href = `room.html?roomId=${roomId}`;
+            } else {
+                // Try as room ID directly
+                window.location.href = `room.html?roomId=${joinLink}`;
+            }
+        }
+
+        // Load public rooms
+        async function loadPublicRooms() {
+            try {
+                const roomsRef = db.collection('rooms');
+                const snapshot = await roomsRef
+                    .where('type', '==', 'public')
+                    .where('isActive', '==', true)
+                    .orderBy('viewers', 'desc')
+                    .limit(12)
+                    .get();
+
+                const roomsContainer = document.getElementById('publicRooms');
+                const emptyState = document.getElementById('emptyRooms');
+
+                if (snapshot.empty) {
+                    roomsContainer.style.display = 'none';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+
+                roomsContainer.style.display = 'grid';
+                emptyState.style.display = 'none';
+
+                roomsContainer.innerHTML = snapshot.docs.map(doc => {
+                    const room = doc.data();
+                    return `
+                        <div class="room-card" onclick="window.location.href='room.html?roomId=${room.id}'">
+                            <div class="room-cover">
+                                ${room.coverImage ? 
+                                    `<img src="${room.coverImage}" alt="${room.name}">` :
+                                    `<div class="room-cover-icon">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z"/>
+                                        </svg>
+                                    </div>`
+                                }
+                                <span class="room-type-badge ${room.type}">${room.type === 'public' ? 'عامة' : 'خاصة'}</span>
+                                <span class="room-viewers">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                                    </svg>
+                                    ${room.viewers || 0}
+                                </span>
+                            </div>
+                            <div class="room-info">
+                                <h3 class="room-title">${room.name}</h3>
+                                <p class="room-description">${room.description || 'لا يوجد وصف'}</p>
+                                <div class="room-meta">
+                                    <div class="room-host">
+                                        <div class="room-host-avatar">${room.hostName ? room.hostName.charAt(0) : 'م'}</div>
+                                        <span class="room-host-name">${room.hostName || 'مستخدم'}</span>
+                                    </div>
+                                    <button class="join-room-btn" onclick="event.stopPropagation();window.location.href='room.html?roomId=${room.id}'">انضم</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                console.error('Error loading rooms:', error);
+            }
+        }
+
+        // Export functions
+        window.openCreateRoomModal = openCreateRoomModal;
+        window.closeCreateRoomModal = closeCreateRoomModal;
+        window.openJoinModal = openJoinModal;
+        window.closeJoinModal = closeJoinModal;
+        window.openLoginRequiredModal = openLoginRequiredModal;
+        window.closeLoginRequiredModal = closeLoginRequiredModal;
+        window.createRoom = createRoom;
+        window.joinRoom = joinRoom;
+    </script>
+</body>
+</html>
